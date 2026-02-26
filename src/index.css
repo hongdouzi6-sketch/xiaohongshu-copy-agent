@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-warm: #c97a4a;
+  --brand-soft: #f9ebe5;
+  --xhs-red: #fe2c55;
+}
+
+body {
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  background: linear-gradient(135deg, #fdf8f6 0%, #f9ebe5 50%, #f0d5c4 100%);
+  min-height: 100vh;
+}
+
+@layer components {
+  .card-soft {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg shadow-brand-200/30 border border-white/60;
+  }
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200
+           bg-gradient-to-r from-brand-500 to-brand-600 text-white
+           hover:from-brand-600 hover:to-brand-700 hover:shadow-lg hover:shadow-brand-400/40
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-soft {
+    @apply w-full px-4 py-3 rounded-xl border border-brand-200/60 bg-white/70
+           placeholder:text-brand-400/60 focus:ring-2 focus:ring-brand-400/40 focus:border-brand-400
+           transition-all duration-200;
+  }
+}
